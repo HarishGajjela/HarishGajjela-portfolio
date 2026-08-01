@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Harish Gajjela</title>
+<meta name="description" content="Harish Gajjela — Senior QA Automation Engineer / SDET. Dashboard-style portfolio: skills, experience, certifications, projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0d12;
+    --panel: #12151c;
+    --panel-hi: #171b24;
+    --line: #232732;
+    --text: #eef0f4;
+    --text-dim: #a2a8b5;
+    --text-faint: #656d7c;
+    --accent: #4f8dff;
+    --accent-soft: rgba(79,141,255,0.12);
+    --green: #33d69f;
+    --green-soft: rgba(51,214,159,0.12);
+    --radius: 12px;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--body);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent-soft);}
+
+  .app{display:flex; min-height:100vh;}
+
+  /* ---------- sidebar nav ---------- */
+  .sidebar{
+    width:230px; flex:0 0 230px; background:var(--panel); border-right:1px solid var(--line);
+    padding:24px 16px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column;
+  }
+  .brand{display:flex; align-items:center; gap:10px; padding:6px 8px 22px; font-weight:700; font-size:15px;}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent);}
+  .navlist{display:flex; flex-direction:column; gap:2px;}
+  .navlist button{
+    all:unset; cursor:pointer; display:flex; align-items:center; gap:10px;
+    padding:10px 12px; border-radius:8px; font-size:14px; color:var(--text-dim);
+    transition:background .15s, color .15s;
+  }
+  .navlist button:hover{background:var(--panel-hi); color:var(--text);}
+  .navlist button.active{background:var(--accent-soft); color:var(--accent); font-weight:600;}
+  .navlist button .ic{width:16px; text-align:center; opacity:.85; font-size:13px;}
+  .sidebar-foot{margin-top:auto; padding:14px 8px 4px; font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+
+  .mobile-nav{display:none;}
+  @media (max-width:860px){
+    .sidebar{display:none;}
+    .mobile-nav{
+      display:flex; overflow-x:auto; gap:6px; padding:12px 14px;
+      background:var(--panel); border-bottom:1px solid var(--line);
+      position:sticky; top:0; z-index:30;
+    }
+    .mobile-nav button{
+      all:unset; cursor:pointer; white-space:nowrap; font-size:13px; color:var(--text-dim);
+      padding:8px 13px; border-radius:999px; border:1px solid var(--line);
+    }
+    .mobile-nav button.active{background:var(--accent-soft); color:var(--accent); border-color:var(--accent);}
+  }
+
+  /* ---------- main column ---------- */
+  .main{flex:1; min-width:0;}
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 32px; border-bottom:1px solid var(--line);
+    background:rgba(11,13,18,0.85); backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:10;
+  }
+  @media (max-width:860px){ .topbar{position:static;} }
+  .status-pill{
+    display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--green);
+    background:var(--green-soft); border:1px solid rgba(51,214,159,0.3);
+    padding:6px 12px; border-radius:999px;
+  }
+  .status-pill .dot{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green);}
+  .status-sub{font-size:12px; color:var(--text-faint); display:none;}
+  @media (min-width:640px){ .status-sub{display:inline;} }
+
+  .who{display:flex; align-items:center; gap:12px;}
+  .who-txt{text-align:right; display:none;}
+  @media (min-width:560px){ .who-txt{display:block;} }
+  .who-txt .name{font-size:13.5px; font-weight:600;}
+  .who-txt .role{font-size:11.5px; color:var(--text-faint);}
+  .avatar{
+    width:38px; height:38px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+    border:1.5px solid var(--line); background:var(--accent-soft);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:var(--accent);
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover;}
+
+  .content{padding:36px 32px 64px; max-width:920px;}
+  @media (max-width:600px){ .content{padding:26px 18px 48px;} }
+
+  .page{display:none;}
+  .page.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .greet{font-size:13px; color:var(--text-faint); margin-bottom:6px;}
+  h1{font-size:clamp(1.7rem,3.4vw,2.15rem); font-weight:800; letter-spacing:-0.01em; margin-bottom:8px;}
+  .page-sub{color:var(--text-dim); font-size:15px; margin-bottom:32px; max-width:560px;}
+
+  /* ---------- dashboard hero card ---------- */
+  .hero-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; display:flex; gap:22px; align-items:flex-start; margin-bottom:22px; flex-wrap:wrap;
+  }
+  .hero-avatar{
+    width:58px; height:58px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+    border:2px solid var(--accent); display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:19px; color:var(--accent); background:var(--accent-soft);
+  }
+  .hero-avatar img{width:100%; height:100%; object-fit:cover;}
+  .hero-body{flex:1; min-width:220px;}
+  .hero-pill{
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--green);
+    background:var(--green-soft); border:1px solid rgba(51,214,159,0.3); padding:4px 10px; border-radius:999px; margin-bottom:12px;
+  }
+  .hero-body h2{font-size:1.35rem; font-weight:800; margin-bottom:4px;}
+  .hero-role{color:var(--text-dim); font-size:14px; margin-bottom:14px;}
+  .hero-desc{color:var(--text-dim); font-size:14.5px; max-width:600px; margin-bottom:18px;}
+  .hero-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .btn{
+    font-size:13.5px; font-weight:600; padding:9px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px;
+    transition:transform .15s, opacity .15s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-solid{background:var(--accent); color:#fff;}
+  .btn-outline{border:1px solid var(--line); color:var(--text);}
+  .btn-outline:hover{border-color:var(--accent); color:var(--accent);}
+  .mail-chip{font-family:var(--mono); font-size:12.5px; color:var(--text-faint);}
+
+  /* ---------- stat grid ---------- */
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
+  @media (max-width:640px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
+  .stat-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
+  .stat-card b{display:block; font-size:1.7rem; font-weight:800; color:var(--accent);}
+  .stat-card span{font-size:12px; color:var(--text-faint);}
+
+  /* ---------- featured project ---------- */
+  .featured{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:24px;
+  }
+  .featured-img{
+    height:170px; background:linear-gradient(120deg, #16324f, #0b0d12 70%);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .featured-img::after{
+    content:"◆"; font-size:52px; color:rgba(79,141,255,0.25);
+  }
+  .featured-tag{
+    position:absolute; top:14px; left:14px; font-size:11px; font-family:var(--mono);
+    background:rgba(0,0,0,0.5); color:var(--green); padding:4px 10px; border-radius:999px; border:1px solid rgba(51,214,159,0.3);
+  }
+  .featured-body{padding:22px 24px;}
+  .featured-body h3{font-size:1.15rem; font-weight:700; margin-bottom:8px;}
+  .featured-body p{color:var(--text-dim); font-size:14px; margin-bottom:14px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px;}
+  .tag{font-family:var(--mono); font-size:11.5px; color:var(--accent); background:var(--accent-soft); padding:4px 9px; border-radius:6px;}
+
+  /* ---------- generic section heading ---------- */
+  .sub-h{font-size:11.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.09em; margin:30px 0 14px; font-weight:700;}
+  .sub-h:first-child{margin-top:0;}
+
+  /* ---------- skills grid ---------- */
+  .skill-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:640px){ .skill-grid{grid-template-columns:1fr;} }
+  .skill-block{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px;}
+  .skill-block h4{font-size:13px; color:var(--accent); margin-bottom:12px; font-weight:700;}
+  .skill-block .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{font-size:12.5px; color:var(--text-dim); background:var(--panel-hi); border:1px solid var(--line); padding:6px 11px; border-radius:7px;}
+
+  /* ---------- experience timeline ---------- */
+  .exp-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin-bottom:16px;}
+  .exp-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:2px;}
+  .exp-role{font-size:1.05rem; font-weight:700;}
+  .exp-dates{font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+  .exp-company{color:var(--accent); font-size:13.5px; font-weight:600; margin-bottom:12px;}
+  .exp-card ul{list-style:none; color:var(--text-dim); font-size:14px;}
+  .exp-card li{position:relative; padding-left:18px; margin-bottom:7px;}
+  .exp-card li::before{content:"›"; position:absolute; left:0; color:var(--accent);}
+  .exp-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px;}
+
+  .edu-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px;}
+  .edu-card h4{font-size:1rem; font-weight:700; margin-bottom:4px;}
+  .edu-card span{color:var(--text-dim); font-size:13.5px;}
+
+  /* ---------- certifications ---------- */
+  .cert-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  @media (max-width:640px){ .cert-grid{grid-template-columns:1fr;} }
+  .cert-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px;
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .cert-badge{
+    width:36px; height:36px; border-radius:9px; background:var(--accent-soft); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex:0 0 auto;
+  }
+  .cert-card b{display:block; font-size:14.5px; margin-bottom:3px;}
+  .cert-card span{font-size:12.5px; color:var(--text-faint); display:block;}
+
+  /* ---------- projects grid ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:640px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; transition:border-color .2s, transform .2s;}
+  .proj-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .proj-card h4{font-size:1rem; font-weight:700; margin-bottom:8px;}
+  .proj-card p{color:var(--text-dim); font-size:13.5px; margin-bottom:12px;}
+
+  /* ---------- contact ---------- */
+  .contact-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:32px; text-align:center;}
+  .contact-card h2{font-size:1.4rem; margin-bottom:10px;}
+  .contact-card p{color:var(--text-dim); margin-bottom:22px;}
+  .contact-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+
+  .footline{
+    margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Desktop sidebar -->
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> Portfolio</div>
+    <div class="navlist" id="navlist-desktop">
+      <button data-page="dashboard" class="active"><span class="ic">▣</span> Dashboard</button>
+      <button data-page="projects"><span class="ic">◆</span> Projects</button>
+      <button data-page="skills"><span class="ic">◧</span> Skills</button>
+      <button data-page="experience"><span class="ic">▤</span> Experience</button>
+      <button data-page="certifications"><span class="ic">◈</span> Certifications</button>
+      <button data-page="contact"><span class="ic">✉</span> Contact</button>
+    </div>
+    <div class="sidebar-foot">© 2026 Harish Gajjela</div>
+  </aside>
+
+  <div class="main">
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="navlist-mobile">
+      <button data-page="dashboard" class="active">Dashboard</button>
+      <button data-page="projects">Projects</button>
+      <button data-page="skills">Skills</button>
+      <button data-page="experience">Experience</button>
+      <button data-page="certifications">Certifications</button>
+      <button data-page="contact">Contact</button>
+    </div>
+
+    <div class="topbar">
+      <div class="status-pill"><span class="dot"></span> Open to opportunities <span class="status-sub">— Available for full-time roles</span></div>
+      <div class="who">
+        <div class="who-txt"><div class="name">Harish Gajjela</div><div class="role">QA Automation Engineer / SDET</div></div>
+        <div class="avatar"><img src="harish-photo.jpg" alt="Harish Gajjela" onerror="this.parentElement.textContent='HG'"></div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section class="page active" id="page-dashboard">
+        <div class="greet">Welcome back 👋</div>
+        <h1>Dashboard</h1>
+        <p class="page-sub">A snapshot of what I do and what I've shipped recently.</p>
+
+        <div class="hero-card">
+          <div class="hero-avatar"><img src="harish-photo.jpg" alt="Harish Gajjela" onerror="this.parentElement.textContent='HG'"></div>
+          <div class="hero-body">
+            <div class="hero-pill"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--green);"></span> Available for work</div>
+            <h2>Hi, I'm Harish Gajjela</h2>
+            <div class="hero-role">Senior QA Automation Engineer | SDET | Test Architecture</div>
+            <p class="hero-desc">Senior QA Automation Engineer with 10+ years designing test frameworks across web, mobile, and API layers — Selenium, Playwright, Appium, and Karate wired straight into CI/CD. Focused on catching regressions before customers do, and building automation that scales across teams.</p>
+            <div class="hero-actions">
+              <a class="mail-chip">✉ harish.gajjela@email.com</a>
+            </div>
+            <div class="hero-actions" style="margin-top:14px;">
+              <button class="btn btn-solid" onclick="goTo('projects')">View projects</button>
+              <button class="btn btn-outline" onclick="goTo('contact')">Get in touch</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><b>19</b><span>Repos shipped</span></div>
+          <div class="stat-card"><b>2</b><span>Certifications</span></div>
+          <div class="stat-card"><b>4</b><span>Companies</span></div>
+          <div class="stat-card"><b>10+</b><span>Years experience</span></div>
+        </div>
+
+        <div class="featured">
+          <div class="featured-img"><span class="featured-tag">Featured project</span></div>
+          <div class="featured-body">
+            <h3>Playwright API + UI Hybrid Automation Framework</h3>
+            <p>A cross-browser automation framework combining UI and API validation in a single Playwright suite, cutting duplicate test setup and speeding up regression runs across builds.</p>
+            <div class="tag-row">
+              <span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">API Testing</span><span class="tag">CI/CD</span>
+            </div>
+            <button class="btn btn-outline" onclick="goTo('projects')">Explore all projects</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PROJECTS ===================== -->
+      <section class="page" id="page-projects">
+        <div class="greet">Welcome back 👋</div>
+        <h1>Projects</h1>
+        <p class="page-sub">A sample of automation tooling and frameworks I've built.</p>
+
+        <div class="proj-grid">
+          <div class="proj-card">
+            <h4>Playwright End-to-End Test Suite</h4>
+            <p>Cross-browser UI automation with fast, parallel execution across functional and regression flows.</p>
+            <div class="tag-row"><span class="tag">Playwright</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="proj-card">
+            <h4>Playwright API + UI Hybrid Framework</h4>
+            <p>Combined UI and API validation in one framework, reducing duplicate setup across test layers.</p>
+            <div class="tag-row"><span class="tag">Playwright</span><span class="tag">TypeScript</span></div>
+          </div>
+          <div class="proj-card">
+            <h4>Selenium Grid on Kubernetes (Java)</h4>
+            <p>Java + TestNG suite executed against a Dockerized Selenium Grid for parallelized regression runs.</p>
+            <div class="tag-row"><span class="tag">Java</span><span class="tag">TestNG</span><span class="tag">K8s</span></div>
+          </div>
+          <div class="proj-card">
+            <h4>Selenium Grid on Kubernetes (C#)</h4>
+            <p>Selenium Grid on Kubernetes with a C# / MSTest suite validating containerized test execution at scale.</p>
+            <div class="tag-row"><span class="tag">C#</span><span class="tag">MSTest</span><span class="tag">K8s</span></div>
+          </div>
+          <div class="proj-card">
+            <h4>REST Assured API Automation</h4>
+            <p>API suite using REST Assured and TestNG — schema validation, status codes, payload assertions.</p>
+            <div class="tag-row"><span class="tag">Java</span><span class="tag">REST Assured</span></div>
+          </div>
+          <div class="proj-card">
+            <h4>Selenium + SpecFlow BDD Suite</h4>
+            <p>UI automation in C# using SpecFlow for Gherkin-style BDD scenarios readable by business stakeholders.</p>
+            <div class="tag-row"><span class="tag">C#</span><span class="tag">SpecFlow</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SKILLS ===================== -->
+      <section class="page" id="page-skills">
+        <div class="greet">Welcome back 👋</div>
+        <h1>Skills</h1>
+        <p class="page-sub">The tools and technologies in my daily toolkit.</p>
+
+        <div class="skill-grid">
+          <div class="skill-block">
+            <h4>Automation Frameworks</h4>
+            <div class="chips">
+              <span class="chip">Selenium WebDriver</span><span class="chip">Playwright</span><span class="chip">Appium</span>
+              <span class="chip">Karate</span><span class="chip">REST Assured</span><span class="chip">RestSharp</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>BDD &amp; Testing Tools</h4>
+            <div class="chips">
+              <span class="chip">Cucumber</span><span class="chip">SpecFlow</span><span class="chip">Serenity BDD</span>
+              <span class="chip">TestNG</span><span class="chip">JUnit</span><span class="chip">SOAP UI</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>Languages</h4>
+            <div class="chips">
+              <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C#</span><span class="chip">SQL</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>CI/CD &amp; Cloud</h4>
+            <div class="chips">
+              <span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Kubernetes</span>
+              <span class="chip">Azure DevOps</span><span class="chip">AWS</span><span class="chip">Git</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>Performance &amp; Monitoring</h4>
+            <div class="chips">
+              <span class="chip">JMeter</span><span class="chip">App Dynamics</span><span class="chip">Splunk</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>Practice &amp; Tools</h4>
+            <div class="chips">
+              <span class="chip">Agile / Scrum</span><span class="chip">JIRA</span><span class="chip">Defect Lifecycle</span>
+              <span class="chip">Test Data Management</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== EXPERIENCE ===================== -->
+      <section class="page" id="page-experience">
+        <div class="greet">Welcome back 👋</div>
+        <h1>Experience</h1>
+        <p class="page-sub">A timeline of the work I'm most proud of.</p>
+
+        <div class="exp-card">
+          <div class="exp-head"><div class="exp-role">Senior Lead Software Engineer (SDET)</div><div class="exp-dates">Dec 2021 — Present</div></div>
+          <div class="exp-company">Virtusa · Glasgow, UK</div>
+          <ul>
+            <li>Lead automation strategy for mobile applications using Appium, standardizing framework structure across product teams.</li>
+            <li>Designed Karate-based API automation to strengthen service integration reliability.</li>
+            <li>Architected hybrid Selenium + Java frameworks integrated into Jenkins CI/CD pipelines.</li>
+            <li>Containerized test execution using Docker and Kubernetes, improving parallel throughput.</li>
+            <li>Mentored engineers on Page Object Model design, BDD authoring, and defect-lifecycle discipline.</li>
+          </ul>
+          <div class="exp-tags"><span class="tag">Appium</span><span class="tag">Karate</span><span class="tag">Jenkins</span><span class="tag">Docker</span></div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head"><div class="exp-role">Senior Consultant</div><div class="exp-dates">2018 — 2021</div></div>
+          <div class="exp-company">Neudesic</div>
+          <ul>
+            <li>Handled 500+ automation test executions weekly and reported issues to the respective teams for resolution.</li>
+            <li>Interacted directly with customers to resolve diverse issues they faced and provided regular status updates.</li>
+            <li>Implemented performance tests using JMeter with a load of 3,000 users, tracking metrics via App Dynamics and Splunk.</li>
+            <li>Managed an automation team of 3, assigning tasks and advising on issue resolution.</li>
+            <li>Performed in-sprint automation for user stories, decreasing manual effort by 50 hours per sprint.</li>
+            <li>Developed API tests using the RestSharp library, improving test execution efficiency for each build by 30%.</li>
+          </ul>
+          <div class="exp-tags"><span class="tag">JMeter</span><span class="tag">RestSharp</span><span class="tag">App Dynamics</span><span class="tag">Splunk</span></div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head"><div class="exp-role">Application Development Analyst</div><div class="exp-dates">2016 — 2018</div></div>
+          <div class="exp-company">Accenture</div>
+          <ul>
+            <li>Selected and identified areas and test cases suitable for automation.</li>
+            <li>Created reusable automation components, reducing execution time by 20%.</li>
+            <li>Automated the complete regression suite, minimizing 40 hours of manual testing effort per sprint.</li>
+            <li>Maintained test data in Excel, improving test data maintenance efficiency by 10%.</li>
+            <li>Managed change requests and executed regression tests across releases.</li>
+          </ul>
+          <div class="exp-tags"><span class="tag">Regression</span><span class="tag">Test Data Mgmt.</span></div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head"><div class="exp-role">Associate Consultant</div><div class="exp-dates">2015 — 2016</div></div>
+          <div class="exp-company">Atos Syntel</div>
+          <ul>
+            <li>Understood and analyzed the application under test for object identification.</li>
+            <li>Identified end-to-end test scenarios and ensured code modularity in automation design.</li>
+            <li>Automated 200 manual tests executed weekly, eliminating 25 hours of manual regression effort per sprint.</li>
+            <li>Created data-driven tests and executed them through the automation framework.</li>
+            <li>Resolved object identification and error handling issues within the framework.</li>
+            <li>Developed REST API tests using SOAP UI, significantly reducing manual testing effort.</li>
+            <li>Collated and monitored the defect management process across the team.</li>
+          </ul>
+          <div class="exp-tags"><span class="tag">SOAP UI</span><span class="tag">Data-Driven Tests</span></div>
+        </div>
+
+        <div class="sub-h">Education</div>
+        <div class="edu-card">
+          <h4>SR University</h4>
+          <span>B.Tech, Electronics &amp; Communication Engineering — 2015</span>
+        </div>
+      </section>
+
+      <!-- ===================== CERTIFICATIONS ===================== -->
+      <section class="page" id="page-certifications">
+        <div class="greet">Welcome back 👋</div>
+        <h1>Certifications</h1>
+        <p class="page-sub">Credentials that back up the practice.</p>
+
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-badge">IS</div>
+            <div>
+              <b>ISTQB Certified Tester — Foundation Level</b>
+              <span>Issued 07/2022 – Current</span>
+              <span>Credential ID: 00544090</span>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-badge">CS</div>
+            <div>
+              <b>Certified Scrum Master (CSM)</b>
+              <span>Agile / Scrum</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section class="page" id="page-contact">
+        <div class="greet">Welcome back 👋</div>
+        <h1>Contact</h1>
+        <p class="page-sub">Open to Senior QA / Automation Engineer roles.</p>
+
+        <div class="contact-card">
+          <h2>Let's talk quality engineering.</h2>
+          <p>Reach out directly or find me on LinkedIn / GitHub.</p>
+          <div class="contact-actions">
+            <a class="btn btn-solid" href="mailto:harish.gajjela@email.com">✉ Email me</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/harish-gajjela/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-outline" href="https://github.com/HarishGajjela" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="footline">© 2026 Harish Gajjela · Built as a static single-file portfolio</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goTo(page){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+page).classList.add('active');
+    document.querySelectorAll('#navlist-desktop button, #navlist-mobile button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.page === page);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('#navlist-desktop button, #navlist-mobile button').forEach(btn=>{
+    btn.addEventListener('click', ()=>goTo(btn.dataset.page));
+  });
+</script>
+
+</body>
+</html>
