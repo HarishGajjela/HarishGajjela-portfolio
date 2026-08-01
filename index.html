@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio — Harish Gajjela</title>
-<meta name="description" content="Harish Gajjela — Senior QA Automation Engineer / SDET. Dashboard-style portfolio: skills, experience, certifications, projects.">
+<meta name="description" content="Harish Gajjela — Quality Engineering Lead. Dashboard-style portfolio: skills, experience, certifications, projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
     --text: #eef0f4;
     --text-dim: #a2a8b5;
     --text-faint: #656d7c;
-    --accent: #4f8dff;
-    --accent-soft: rgba(79,141,255,0.12);
+    --accent: #ff6b35;
+    --accent-soft: rgba(255,107,53,0.14);
     --green: #33d69f;
     --green-soft: rgba(51,214,159,0.12);
     --radius: 12px;
@@ -141,6 +141,14 @@
 
   /* ---------- stat grid ---------- */
   .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
+
+  .about-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; margin-bottom:16px;}
+  .about-card h3{font-size:1rem; font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .about-card p{color:var(--text-dim); font-size:14.5px; line-height:1.7;}
+  .about-list{list-style:none; color:var(--text-dim); font-size:14.5px; margin-top:4px;}
+  .about-list li{position:relative; padding-left:18px; margin-bottom:8px;}
+  .about-list li::before{content:"•"; position:absolute; left:0; color:var(--accent);}
+  .about-list li strong{color:var(--text); font-weight:600;}
   @media (max-width:640px){ .stat-grid{grid-template-columns:repeat(2,1fr);} }
   .stat-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
   .stat-card b{display:block; font-size:1.7rem; font-weight:800; color:var(--accent);}
@@ -258,9 +266,9 @@
     </div>
 
     <div class="topbar">
-      <div class="status-pill"><span class="dot"></span> Open to opportunities <span class="status-sub">— Available for full-time roles</span></div>
+      <div class="status-pill"><span class="dot"></span> Open to opportunities <span class="status-sub">— Available for freelance & full-time roles.</span></div>
       <div class="who">
-        <div class="who-txt"><div class="name">Harish Gajjela</div><div class="role">QA Automation Engineer / SDET</div></div>
+        <div class="who-txt"><div class="name">Harish Gajjela</div><div class="role">Quality Engineering Lead</div></div>
         <div class="avatar"><img src="harish-photo.jpg" alt="Harish Gajjela" onerror="this.parentElement.textContent='HG'"></div>
       </div>
     </div>
@@ -278,10 +286,10 @@
           <div class="hero-body">
             <div class="hero-pill"><span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--green);"></span> Available for work</div>
             <h2>Hi, I'm Harish Gajjela</h2>
-            <div class="hero-role">Senior QA Automation Engineer | SDET | Test Architecture</div>
-            <p class="hero-desc">Senior QA Automation Engineer with 10+ years designing test frameworks across web, mobile, and API layers — Selenium, Playwright, Appium, and Karate wired straight into CI/CD. Focused on catching regressions before customers do, and building automation that scales across teams.</p>
+            <div class="hero-role">Quality Engineering Lead | Test Architecture</div>
+            <p class="hero-desc">Quality Engineering professional with 10 years of experience delivering scalable, high-quality software solutions across Banking, Insurance, E-Commerce, and Logistics domains. Proven expertise in designing and implementing robust automation frameworks, leading QA teams, and driving quality transformation initiatives across complex enterprise applications.</p>
             <div class="hero-actions">
-              <a class="mail-chip">✉ harish.gajjela@email.com</a>
+              <a class="mail-chip">✉ harishgajjela123@gmail.com</a>
             </div>
             <div class="hero-actions" style="margin-top:14px;">
               <button class="btn btn-solid" onclick="goTo('projects')">View projects</button>
@@ -295,6 +303,50 @@
           <div class="stat-card"><b>2</b><span>Certifications</span></div>
           <div class="stat-card"><b>4</b><span>Companies</span></div>
           <div class="stat-card"><b>10+</b><span>Years experience</span></div>
+        </div>
+
+        <div class="about-card">
+          <h3>🚀 Current Focus</h3>
+          <p>Currently leading a 5-member automation team for a major banking client, focusing on expanding automation coverage, improving release efficiency, and enhancing product quality through modern test automation practices, CI/CD integration, and strategic quality engineering initiatives.</p>
+        </div>
+
+        <div class="about-card">
+          <h3>🌍 On-Site Client Engagement</h3>
+          <p>Possess valuable on-site client engagement experience in Glasgow, UK, where I collaborated closely with Product Owners, Business Analysts, Developers, and DevOps teams to align quality objectives with business goals and delivery timelines.</p>
+        </div>
+
+        <div class="about-card">
+          <h3>🎯 Core Expertise</h3>
+          <ul class="about-list">
+            <li>Test Automation Framework Development</li>
+            <li>Web, Mobile, API, and Database Testing</li>
+            <li>CI/CD and Azure DevOps Integration</li>
+            <li>Agile &amp; DevOps Quality Practices</li>
+            <li>Test Strategy, Planning, and Execution</li>
+            <li>Team Leadership and Mentoring</li>
+            <li>AI-Assisted Software Development &amp; Quality Engineering</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>🛠️ Technical Skills</h3>
+          <ul class="about-list">
+            <li><strong>Automation Tools:</strong> Selenium (Cucumber/TestNG), Playwright, Appium, Karate, JMeter</li>
+            <li><strong>Programming Languages:</strong> Java, C#, Python</li>
+            <li><strong>DevOps &amp; ALM:</strong> Azure DevOps, CI/CD Pipelines, GitHub</li>
+            <li><strong>AI &amp; Developer Productivity:</strong> Claude Code, GitHub Copilot, Prompt Engineering, AI-Assisted Test Design, AI-Driven Code Generation &amp; Review</li>
+            <li><strong>Testing Areas:</strong> Functional, Regression, API, Performance, Mobile, Database, and End-to-End Testing</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>✅ Recognized For</h3>
+          <p>Independently managing critical modules, resolving complex production-impacting issues, optimizing QA processes, and fostering a quality-first culture across teams.</p>
+        </div>
+
+        <div class="about-card">
+          <h3>🤖 Focus Areas</h3>
+          <p>Passionate about leveraging emerging QA technologies, AI-powered engineering practices, automation innovations, and industry best practices to deliver reliable, scalable, and customer-centric software solutions. Continuously exploring Generative AI, intelligent test automation, and modern quality engineering approaches to accelerate delivery, improve efficiency, and drive business value.</p>
         </div>
 
         <div class="featured">
@@ -374,7 +426,7 @@
           <div class="skill-block">
             <h4>Languages</h4>
             <div class="chips">
-              <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C#</span><span class="chip">SQL</span>
+              <span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C#</span><span class="chip">Python</span><span class="chip">SQL</span>
             </div>
           </div>
           <div class="skill-block">
@@ -388,6 +440,13 @@
             <h4>Performance &amp; Monitoring</h4>
             <div class="chips">
               <span class="chip">JMeter</span><span class="chip">App Dynamics</span><span class="chip">Splunk</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <h4>AI &amp; Developer Productivity</h4>
+            <div class="chips">
+              <span class="chip">Claude Code</span><span class="chip">GitHub Copilot</span><span class="chip">Prompt Engineering</span>
+              <span class="chip">AI-Assisted Test Design</span><span class="chip">AI-Driven Code Review</span>
             </div>
           </div>
           <div class="skill-block">
@@ -407,16 +466,19 @@
         <p class="page-sub">A timeline of the work I'm most proud of.</p>
 
         <div class="exp-card">
-          <div class="exp-head"><div class="exp-role">Senior Lead Software Engineer (SDET)</div><div class="exp-dates">Dec 2021 — Present</div></div>
-          <div class="exp-company">Virtusa · Glasgow, UK</div>
+          <div class="exp-head"><div class="exp-role">Senior Lead Software Engineer</div><div class="exp-dates">Dec 2021 — Present</div></div>
+          <div class="exp-company">Virtusa · Hyderabad, India</div>
           <ul>
-            <li>Lead automation strategy for mobile applications using Appium, standardizing framework structure across product teams.</li>
-            <li>Designed Karate-based API automation to strengthen service integration reliability.</li>
-            <li>Architected hybrid Selenium + Java frameworks integrated into Jenkins CI/CD pipelines.</li>
-            <li>Containerized test execution using Docker and Kubernetes, improving parallel throughput.</li>
-            <li>Mentored engineers on Page Object Model design, BDD authoring, and defect-lifecycle discipline.</li>
+            <li>Developing and enhancing automation solutions using Selenium, Playwright, Appium, and Karate for web, mobile, and API testing.</li>
+            <li>Utilizing GitHub Copilot, Claude Code, and Prompt Engineering techniques to accelerate automation development, improve code quality, and reduce automation effort by 50%.</li>
+            <li>Collaborating closely with DevOps teams to integrate automated tests into Azure DevOps CI/CD pipelines and maintain YAML pipeline configurations.</li>
+            <li>Scheduling and monitoring daily Smoke, Regression, and API test executions, ensuring continuous quality validation across releases.</li>
+            <li>Publishing automated test execution reports, quality metrics, and release readiness updates to stakeholders.</li>
+            <li>Managing test data validation across Oracle SQL, Azure Cosmos DB, and Microsoft Dataverse to support end-to-end testing.</li>
+            <li>Facilitating Agile ceremonies including Daily Stand-ups, Sprint Planning, Reviews, and Retrospectives while supporting Scrum practices.</li>
+            <li>Driving quality engineering initiatives through automation, defect prevention, root cause analysis, and continuous process improvement.</li>
           </ul>
-          <div class="exp-tags"><span class="tag">Appium</span><span class="tag">Karate</span><span class="tag">Jenkins</span><span class="tag">Docker</span></div>
+          <div class="exp-tags"><span class="tag">Selenium</span><span class="tag">Playwright</span><span class="tag">Appium</span><span class="tag">Karate</span><span class="tag">Azure DevOps</span><span class="tag">GitHub Copilot</span><span class="tag">Claude Code</span></div>
         </div>
 
         <div class="exp-card">
@@ -503,14 +565,14 @@
           <h2>Let's talk quality engineering.</h2>
           <p>Reach out directly or find me on LinkedIn / GitHub.</p>
           <div class="contact-actions">
-            <a class="btn btn-solid" href="mailto:harish.gajjela@email.com">✉ Email me</a>
+            <a class="btn btn-solid" href="mailto:harishgajjela123@gmail.com">✉ Email me</a>
             <a class="btn btn-outline" href="https://www.linkedin.com/in/harish-gajjela/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn btn-outline" href="https://github.com/HarishGajjela" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
       </section>
 
-      <div class="footline">© 2026 Harish Gajjela · Built as a static single-file portfolio</div>
+      <div class="footline">© 2026 Harish Gajjela</div>
     </div>
   </div>
 </div>
